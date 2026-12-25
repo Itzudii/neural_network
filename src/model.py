@@ -56,14 +56,14 @@ class Sequential:
                     node.calculate_z_derviative(1,da,layer.act_func_dev)
                     node.calculate_weight_and_bias()
             else:
-                for snode in pre_layer.nodes:
-                    for i in range(len(layer.nodes)):
+                for i in range(len(layer.nodes)):
+                    for snode in pre_layer.nodes:
                         node = layer.nodes[i]
                         da = snode.w[i]
                         dz_ = snode.dz
                         node.calculate_z_derviative(dz_,da,layer.act_func_dev)
-                for node in layer.nodes:
                     node.calculate_weight_and_bias()
+                # for node in layer.nodes:
                         
             pre_layer = layer
 
